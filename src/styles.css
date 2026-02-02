@@ -1,0 +1,227 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Microsoft YaHei', sans-serif;
+}
+
+/* Spotlight 容器 */
+#spotlight {
+  width: 100%;
+  min-height: 60px;
+  background: rgba(15, 15, 18, 0.45);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow:
+    0 20px 40px -10px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+
+/* 拖拽条 */
+#drag-handle {
+  height: 8px;
+  background: transparent;
+  cursor: move;
+}
+
+/* 输入区域 */
+#input-container {
+  display: flex;
+  align-items: center;
+  padding: 14px 18px;
+  gap: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+#icon {
+  font-size: 22px;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+#input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.95);
+  caret-color: #7c3aed;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+#input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+#shortcut {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 3px 7px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* 回复区域 */
+#response-container {
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 16px 20px;
+}
+
+#response-container.hidden {
+  display: none;
+}
+
+#response {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 聊天历史区域 */
+#chat-container {
+  max-height: 350px;
+  overflow-y: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+#chat-container.hidden {
+  display: none;
+}
+
+#chat-messages {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 消息样式 */
+.message {
+  padding: 8px 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.message:last-child {
+  border-bottom: none;
+}
+
+.message.user .message-content {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 12px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.message.user .message-content::before {
+  content: '› ';
+  color: rgba(124, 58, 237, 0.7);
+}
+
+.message.assistant .message-content {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 13px;
+  line-height: 1.5;
+  padding-left: 10px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.message-role {
+  display: none;
+}
+
+.message-content {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.message-content code {
+  background: rgba(255, 255, 255, 0.08);
+  padding: 2px 5px;
+  border-radius: 3px;
+  font-family: 'Consolas', 'Monaco', monospace;
+  font-size: 12px;
+}
+
+.message-content pre {
+  background: rgba(0, 0, 0, 0.25);
+  padding: 8px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 5px 0;
+}
+
+.message-content pre code {
+  background: transparent;
+  padding: 0;
+}
+
+/* 状态指示 */
+#status {
+  padding: 16px 20px;
+  display: flex;
+  justify-content: center;
+}
+
+#status.hidden {
+  display: none;
+}
+
+/* 加载动画 */
+.loading-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.loading-dots span {
+  width: 8px;
+  height: 8px;
+  background: #7c3aed;
+  border-radius: 50%;
+  animation: bounce 1.4s infinite ease-in-out both;
+}
+
+.loading-dots span:nth-child(1) { animation-delay: -0.32s; }
+.loading-dots span:nth-child(2) { animation-delay: -0.16s; }
+.loading-dots span:nth-child(3) { animation-delay: 0s; }
+
+@keyframes bounce {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+  40% { transform: scale(1); opacity: 1; }
+}
+
+/* 滚动条样式 - 更隐蔽 */
+#chat-container::-webkit-scrollbar,
+#response-container::-webkit-scrollbar {
+  width: 4px;
+}
+
+#chat-container::-webkit-scrollbar-track,
+#response-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#chat-container::-webkit-scrollbar-thumb,
+#response-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+}
+
+#chat-container::-webkit-scrollbar-thumb:hover,
+#response-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* 选中文本样式 */
+::selection {
+  background: rgba(124, 58, 237, 0.4);
+}
